@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath(); ctx.arc(x, y, 35, 0, Math.PI * 2); ctx.fill();
         scratchCount++;
-        if (scratchCount >= 100) reveal();
+        if (scratchCount >= 70) reveal();
     }
 
     canvas.addEventListener('mousedown', () => isDrawing = true);
