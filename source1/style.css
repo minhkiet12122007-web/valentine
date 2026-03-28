@@ -1,0 +1,206 @@
+/* source1/style.css */
+
+/* 1. Reset toàn bộ để xóa khoảng trắng */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1a1a2e;
+    /* Màu nền gốc */
+}
+
+/* 2. Màn hình khóa chính */
+#lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* 3. HIỆU ỨNG TUYẾT RƠI */
+#snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    /* Nằm dưới panel */
+    pointer-events: none;
+}
+
+.snow {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    filter: blur(1px);
+    /* Làm tuyết trông thật hơn */
+    animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh);
+        opacity: 0.3;
+    }
+}
+
+/* 4. Tấm bảng chứa mã khóa */
+.lock-panel {
+    position: relative;
+    z-index: 10;
+    /* Phải cao hơn z-index của snow-container */
+    background-color: rgba(38, 38, 63, 0.9);
+    /* Thêm chút trong suốt cho đẹp */
+    backdrop-filter: blur(5px);
+    /* Làm mờ nhẹ nền phía sau bảng */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tiêu đề */
+.lock-header {
+    color: #d880a2;
+    font-size: 2.2em;
+    font-family: 'Dancing Script', cursive;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Các chấm tròn hiển thị PIN */
+.pin-display {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.pin-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #555577;
+    transition: background-color 0.2s;
+}
+
+.pin-dot.filled {
+    background-color: #d880a2;
+    /* Đổi màu hồng cho cùng tone với tiêu đề */
+    border-color: #d880a2;
+}
+
+/* Bàn phím số Keypad */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 15px;
+    margin-bottom: 20px;
+}
+
+.key {
+    width: 70px;
+    height: 70px;
+    background-color: #2f2f4a;
+    color: #e0e0e0;
+    font-size: 1.6em;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.key:hover {
+    background-color: #3d3d5c;
+}
+
+.key:active {
+    background-color: #d880a2;
+    transform: scale(0.9);
+}
+
+.key.special-key {
+    color: #ff5555;
+}
+
+#zero-btn {
+    grid-column: 2;
+}
+
+/* Dòng gợi ý */
+.hint-text {
+    color: #8888aa;
+    font-size: 0.9em;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Nút "Play Music" */
+#play-music-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 200;
+    /* Nằm trên cùng tất cả */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Hiệu ứng rung */
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+
+    75% {
+        transform: translateX(-8px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}

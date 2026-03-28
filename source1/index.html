@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Người Thương - Mật Mã Tình Yêu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="lock-screen">
+
+        <div id="snow-container"></div>
+
+        <div class="lock-panel">
+            <div class="lock-header">Ngày Ta Chung Đôi</div>
+
+            <div class="pin-display">
+                <div class="pin-dot" id="dot1"></div>
+                <div class="pin-dot" id="dot2"></div>
+                <div class="pin-dot" id="dot3"></div>
+                <div class="pin-dot" id="dot4"></div>
+            </div>
+
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1')">1</button>
+                <button class="key" onclick="pressKey('2')">2</button>
+                <button class="key" onclick="pressKey('3')">3</button>
+                <button class="key" onclick="pressKey('4')">4</button>
+                <button class="key" onclick="pressKey('5')">5</button>
+                <button class="key" onclick="pressKey('6')">6</button>
+                <button class="key" onclick="pressKey('7')">7</button>
+                <button class="key" onclick="pressKey('8')">8</button>
+                <button class="key" onclick="pressKey('9')">9</button>
+                <button class="key" id="zero-btn" onclick="pressKey('0')">0</button>
+                <button class="key special-key" onclick="clearPIN()">✕</button>
+            </div>
+
+            <div class="hint-text">Gợi ý: Ngày kỷ niệm</div>
+        </div>
+    </div>
+
+    <button id="play-music-btn">
+        <span class="music-icon">&#9835;</span> Play Music
+    </button>
+
+    <audio id="background-music" src="../song.mp3" loop></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
