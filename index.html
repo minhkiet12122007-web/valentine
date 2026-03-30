@@ -1,12 +1,65 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 
 <head>
-    <meta http-equiv="refresh" content="0; url=source1/index.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sách Ảnh Kỷ Niệm - 5 Tấm (Framed Edition)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <p>Đang đi đến nơi lãng mạn... <a href="source1/index.html">Bấm vào đây nếu đợi lâu</a></p>
+    <div id="snow-container"></div>
+
+    <div class="frame-container">
+        <div class="main-container">
+            <div class="letter-panel">
+                <div class="title-d">Dear!!!</div>
+                <p class="fade-text">Valentine's Day</p>
+                <div class="letter-body">
+                    <p>Chào người thương, mật mã đã mở! ❤️</p>
+                    <p>Hãy cào tấm thẻ bên cạnh để xem điều bất ngờ nhé!</p>
+                    <p class="album-hint">(Cào xong, click vào ảnh để lật/gập trang)</p>
+                </div>
+            </div>
+
+            <div class="scratch-area">
+                <div class="scratch-card-container" id="js-container">
+
+                    <div class="book-container" id="book">
+                        <img src="../fifth.jpg" class="album-page-background" id="background-photo">
+
+                        <div class="book-page" id="page3">
+                            <img src="../fourth.jpg" class="page-front">
+                            <div class="page-shadow"></div>
+                            <div class="click-zone right-zone"></div>
+                        </div>
+
+                        <div class="book-page" id="page2">
+                            <img src="../third.jpg" class="page-front">
+                            <div class="page-shadow"></div>
+                            <div class="click-zone right-zone"></div>
+                        </div>
+
+                        <div class="book-page" id="page1">
+                            <img src="../first.jpg" class="page-front">
+                            <img src="../second.jpg" class="page-back">
+                            <div class="click-zone left-zone" title="Mở ra"></div>
+                            <div class="click-zone right-zone" title="Lật trang"></div>
+                        </div>
+                    </div>
+
+                    <div class="scratch-overlay-container">
+                        <img src="../background.jpg" id="scratch-overlay-photo" style="display:none;">
+                        <div class="scratch-overlay-text">Cào nhẹ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <audio id="bg-music" src="../song.mp3" loop></audio>
+    <script src="script.js"></script>
 </body>
 
 </html>
